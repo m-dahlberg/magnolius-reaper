@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Magnolius" commit="f39f70ca1c1e72db53777c019ddebf5a76d35efa">
+<index version="1" name="Magnolius" commit="9970da5230a553a3d21e256cd8d2f0ae6acc965d">
   <category name="JSFX/adaptive-compressor">
     <reapack name="Magnolius_AdaptiveCompressor.jsfx" type="effect" desc="Adaptive Compressor (Magnolius)">
       <metadata>
@@ -1206,6 +1206,38 @@ Optional lookahead, reported to the host as latency.]]></changelog>
       </version>
     </reapack>
   </category>
+  <category name="Scripts/plugin-manager">
+    <reapack name="Magnolius_PluginManager.lua" type="script" desc="Plugin Manager">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 Nine named plugin categories of nine plugins each, on a small popup panel you drive entirely from the numpad. Bind numpad + to this action: the first press opens the panel, the next closes it. Numpad 1-9 opens a category, numpad 1-9 again inserts that plugin on every selected track, and numpad / goes back.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Fill the slots in Edit mode, by dragging plugins in from the installed list or from the selected track's FX chain, or by clicking one and then a slot. Category names are editable too.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Slots are global, not per project: a plugin is installed on the machine, so its slot means the same thing in every session.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Requires ReaImGui, which ReaPack will not install for you - get it from the ReaTeam Extensions repository.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Licensed GPL-3.0-or-later.\par}
+}
+]]></description>
+        <link rel="website" href="https://github.com/m-dahlberg/magnolius-reaper">GitHub</link>
+      </metadata>
+      <version name="1.0" author="Magnolius" time="2026-12-06T20:08:20Z">
+        <changelog><![CDATA[Initial ReaPack release]]></changelog>
+        <source main="main">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/Magnolius_PluginManager.lua</source>
+        <source file="pm/apply.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/pm/apply.lua</source>
+        <source file="pm/config.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/pm/config.lua</source>
+        <source file="pm/focus.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/pm/focus.lua</source>
+        <source file="pm/fxlist.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/pm/fxlist.lua</source>
+        <source file="pm/gate.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/pm/gate.lua</source>
+        <source file="pm/instance.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/pm/instance.lua</source>
+        <source file="pm/palette.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/pm/palette.lua</source>
+        <source file="pm/tile.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/pm/tile.lua</source>
+        <source file="pm/ui.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/pm/ui.lua</source>
+        <source file="pm/window.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/b32785e4d76e03e1d2cb7be996a65c7786e1d995/Scripts/plugin-manager/pm/window.lua</source>
+      </version>
+    </reapack>
+  </category>
   <category name="Scripts/track-manager">
     <reapack name="Magnolius_TrackManager.lua" type="script" desc="Track Manager">
       <metadata>
@@ -1315,7 +1347,7 @@ ReaImGui
 {\pard \ql \f0 \sa180 \li0 \fi0 Each appears in REAPER's FX browser with a {\f1 (Magnolius)} suffix, so typing {\f1 magnolius} in the FX add dialog lists the whole set.\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 | Plugin | What it does | | --- | --- | | Adaptive Compressor | Compressor whose threshold follows programme loudness, so one setting fits any input level. | | Channel EQ | Channel-strip EQ: 18 dB/oct high-pass, 12 dB/oct low-pass, two shelves and two bells, modelled from circuit transfer functions, with a live response curve. | | Convolution Reverb | True-stereo partitioned-FFT convolution from 4-channel IRs. | | DeClick | Multiband click and mouth-noise repair, with lookahead as PDC. | | DeNoise | Spectral noise reduction, ported from libspecbleach. | | Loudness Simulator | Makes quiet monitoring sound like loud monitoring. Monitoring only. | | LUFS Limiter | LUFS-S leveler into a true peak limiter. | | Match EQ | Pulls the input spectrum toward a pink-noise reference. | | Modulation Delay | Stereo modulation delay with three characters, Digital, BBD and Tape, from one delay engine. | | Saturator | Odd and even harmonics dialled separately, with slew softening, a Knee switch and anti-aliased oversampling. | | Upward Compressor | Lifts what is below the threshold and leaves the peaks alone. | | Variable Ratio Compressor | Solves for the ratio each passage needs, instead of being told one. | | Variable Ratio Compressor MB | The same core in four bands, with a ceiling that tilts across frequency. | | Vocal Rider | Automatic gain riding with sidechain ducking. |\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Scripts\par}
-{\pard \ql \f0 \sa180 \li0 \fi0 | Script | What it does | | --- | --- | | Auto Tilt | Matches one clip's spectral balance to another and renders a new take. | | DeClick | Click repair with the threshold derived from each file's own distribution. | | DeNoise | Offline denoising with the profile derived from the whole file. | | DeResonate | Finds room resonances using the singer's pitch to separate them from harmonics. | | Note Leveling | Levels a vocal per sung note, written as Pre-FX volume automation. | | Track Manager | Nine named track groups on a numpad-driven panel. | | Vocal Normalizer | Normalises through the melody's fundamental range, not K-weighted. | | Vocal Splitter | Segments a take into phrases, breaths, consonants and sibilance. |\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 | Script | What it does | | --- | --- | | Auto Tilt | Matches one clip's spectral balance to another and renders a new take. | | DeClick | Click repair with the threshold derived from each file's own distribution. | | DeNoise | Offline denoising with the profile derived from the whole file. | | DeResonate | Finds room resonances using the singer's pitch to separate them from harmonics. | | Note Leveling | Levels a vocal per sung note, written as Pre-FX volume automation. | | Plugin Manager | Nine categories of nine plugins, inserted from the numpad. | | Track Manager | Nine named track groups on a numpad-driven panel. | | Vocal Normalizer | Normalises through the melody's fundamental range, not K-weighted. | | Vocal Splitter | Segments a take into phrases, breaths, consonants and sibilance. |\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Two of these exist as both a plugin and a script \u8212- {\b DeClick} and {\b DeNoise}. The plugin is real-time; the script is offline and can analyse the whole file before deciding anything, which usually means less tuning. ReaPack's Type column tells them apart.\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Licensing\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 GPL-3.0-or-later, except where an upstream work requires otherwise:\par}
