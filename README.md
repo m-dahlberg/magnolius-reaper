@@ -54,6 +54,7 @@ Each appears in REAPER's FX browser with a `(Magnolius)` suffix, so typing
 | DeNoise | Offline denoising with the profile derived from the whole file. |
 | DeResonate | Finds room resonances using the singer's pitch to separate them from harmonics. |
 | Note Leveling | Levels a vocal per sung note, written as Pre-FX volume automation. |
+| Plugin Manager | Nine categories of nine plugins, inserted from the numpad. |
 | Track Manager | Nine named track groups on a numpad-driven panel. |
 | Vocal Normalizer | Normalises through the melody's fundamental range, not K-weighted. |
 | Vocal Splitter | Segments a take into phrases, breaths, consonants and sibilance. |
