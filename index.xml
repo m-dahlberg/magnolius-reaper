@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Magnolius" commit="9970da5230a553a3d21e256cd8d2f0ae6acc965d">
+<index version="1" name="Magnolius" commit="dca9c0c5e28a70dc8ce4418dcc1121853f7380a4">
   <category name="JSFX/adaptive-compressor">
     <reapack name="Magnolius_AdaptiveCompressor.jsfx" type="effect" desc="Adaptive Compressor (Magnolius)">
       <metadata>
@@ -1170,6 +1170,28 @@ Optional lookahead, reported to the host as latency.]]></changelog>
       </version>
     </reapack>
   </category>
+  <category name="Scripts/floating-channel-strip">
+    <reapack name="Magnolius_FloatingChannelStrip.lua" type="script" desc="Floating Channel Strip">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 Floats one plugin, the channel strip you keep on every track, at a fixed place on the screen, and follows the track selection: select another track and the same plugin on that track takes its place.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Bind this action to a key. Press it to start, press it again to stop; the window closes with the script. With several tracks selected the first one is used, and with several copies of the plugin on it the first copy.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Set the plugin name and the screen position in the settings at the top of the script. Positioning needs the js_ReaScriptAPI extension.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Licensed GPL-3.0-or-later.\par}
+}
+]]></description>
+        <link rel="website" href="https://github.com/m-dahlberg/magnolius-reaper">GitHub</link>
+      </metadata>
+      <version name="1.0" author="Magnolius" time="2026-12-09T10:03:33Z">
+        <changelog><![CDATA[Initial ReaPack release]]></changelog>
+        <source main="main">https://github.com/m-dahlberg/magnolius-reaper/raw/c0b48f117458af257d3e56839537b000642e9870/Scripts/floating-channel-strip/Magnolius_FloatingChannelStrip.lua</source>
+        <source file="fcs/strip.lua">https://github.com/m-dahlberg/magnolius-reaper/raw/c0b48f117458af257d3e56839537b000642e9870/Scripts/floating-channel-strip/fcs/strip.lua</source>
+      </version>
+    </reapack>
+  </category>
   <category name="Scripts/note-leveling">
     <reapack name="Magnolius_NoteLeveling.lua" type="script" desc="Note Leveling">
       <metadata>
@@ -1347,7 +1369,7 @@ ReaImGui
 {\pard \ql \f0 \sa180 \li0 \fi0 Each appears in REAPER's FX browser with a {\f1 (Magnolius)} suffix, so typing {\f1 magnolius} in the FX add dialog lists the whole set.\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 | Plugin | What it does | | --- | --- | | Adaptive Compressor | Compressor whose threshold follows programme loudness, so one setting fits any input level. | | Channel EQ | Channel-strip EQ: 18 dB/oct high-pass, 12 dB/oct low-pass, two shelves and two bells, modelled from circuit transfer functions, with a live response curve. | | Convolution Reverb | True-stereo partitioned-FFT convolution from 4-channel IRs. | | DeClick | Multiband click and mouth-noise repair, with lookahead as PDC. | | DeNoise | Spectral noise reduction, ported from libspecbleach. | | Loudness Simulator | Makes quiet monitoring sound like loud monitoring. Monitoring only. | | LUFS Limiter | LUFS-S leveler into a true peak limiter. | | Match EQ | Pulls the input spectrum toward a pink-noise reference. | | Modulation Delay | Stereo modulation delay with three characters, Digital, BBD and Tape, from one delay engine. | | Saturator | Odd and even harmonics dialled separately, with slew softening, a Knee switch and anti-aliased oversampling. | | Upward Compressor | Lifts what is below the threshold and leaves the peaks alone. | | Variable Ratio Compressor | Solves for the ratio each passage needs, instead of being told one. | | Variable Ratio Compressor MB | The same core in four bands, with a ceiling that tilts across frequency. | | Vocal Rider | Automatic gain riding with sidechain ducking. |\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Scripts\par}
-{\pard \ql \f0 \sa180 \li0 \fi0 | Script | What it does | | --- | --- | | Auto Tilt | Matches one clip's spectral balance to another and renders a new take. | | DeClick | Click repair with the threshold derived from each file's own distribution. | | DeNoise | Offline denoising with the profile derived from the whole file. | | DeResonate | Finds room resonances using the singer's pitch to separate them from harmonics. | | Note Leveling | Levels a vocal per sung note, written as Pre-FX volume automation. | | Plugin Manager | Nine categories of nine plugins, inserted from the numpad. | | Track Manager | Nine named track groups on a numpad-driven panel. | | Vocal Normalizer | Normalises through the melody's fundamental range, not K-weighted. | | Vocal Splitter | Segments a take into phrases, breaths, consonants and sibilance. |\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 | Script | What it does | | --- | --- | | Auto Tilt | Matches one clip's spectral balance to another and renders a new take. | | DeClick | Click repair with the threshold derived from each file's own distribution. | | DeNoise | Offline denoising with the profile derived from the whole file. | | DeResonate | Finds room resonances using the singer's pitch to separate them from harmonics. | | Floating Channel Strip | Floats your channel-strip plugin at a fixed screen position and follows the track selection. | | Note Leveling | Levels a vocal per sung note, written as Pre-FX volume automation. | | Plugin Manager | Nine categories of nine plugins, inserted from the numpad. | | Track Manager | Nine named track groups on a numpad-driven panel. | | Vocal Normalizer | Normalises through the melody's fundamental range, not K-weighted. | | Vocal Splitter | Segments a take into phrases, breaths, consonants and sibilance. |\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Two of these exist as both a plugin and a script \u8212- {\b DeClick} and {\b DeNoise}. The plugin is real-time; the script is offline and can analyse the whole file before deciding anything, which usually means less tuning. ReaPack's Type column tells them apart.\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Licensing\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 GPL-3.0-or-later, except where an upstream work requires otherwise:\par}
